@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora Architecture Analyzer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="app-header" id="app-header" hidden>
+        <div class="logo-area">
+            <div class="logo-title">Velora<span> Trace Reconstructor</span></div>
+        </div>
+        <div id="stats-banner" class="stats-banner" hidden>
+            <span id="stat-count" class="stat-badge">0 frames mapped</span>
+            <button id="reset-btn" class="btn btn-secondary">Load Alternate Trace</button>
+        </div>
+    </header>
+    <main class="app-container">
+        <section id="empty-state-view" class="empty-state-view">
+            <div class="landing-content">
+                <h1 class="landing-title">Velora</h1>
+                <p class="landing-subtitle">Reconstruct complex packet streams into high-fidelity behavioral hierarchies and cryptographic session paths.</p>
+                
+                <div id="upload-box" class="upload-box">
+                    <div id="drop-zone" class="drop-zone">
+                        <p>Drag capture trace file here or <label for="file-input" class="file-link">browse directories</label></p>
+                        <input type="file" id="file-input" accept=".pcap,.pcapng,.cap" hidden>
+                    </div>
+                    <div id="loading-bar-container" class="loading-bar-container" hidden>
+                        <div class="loading-label">Executing Bitstream Extraction Layer...</div>
+                        <div class="progress-rail">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-sidebar" id="panel-sidebar" hidden>
+            <div id="timeline-box" class="timeline-box" hidden>
+                <div class="sidebar-section-title">Isolated Session Hierarchies</div>
+                <div id="timeline-list" class="timeline-list"></div>
+            </div>
+        </section>
+
+        <section id="analysis-viewport" class="analysis-viewport" hidden>
+            <div class="viewport-header">
+                <h2 id="active-domain-title">Awaiting Host Assertion</h2>
+                <p id="active-domain-meta"></p>
+            </div>
+            <div class="tabs-nav">
+                <button class="tab-link active" data-target="tab-flows">Sequence Chronology</button>
+                <button class="tab-link" data-target="tab-dependencies">Dependency Graphs</button>
+                <button class="tab-link" data-target="tab-evidence">Frame Explorer Matrix</button>
+            </div>
+            <div class="tabs-content">
+                <div id="tab-flows" class="tab-pane active">
+                    <div class="flowchart-container">
+                        <div id="protocol-flow-root"></div>
+                    </div>
+                </div>
+                <div id="tab-dependencies" class="tab-pane">
+                    <div class="dependencies-container">
+                        <div id="interconnected-tree-root" class="interconnected-tree-root"></div>
+                    </div>
+                </div>
+                <div id="tab-evidence" class="tab-pane">
+                    <div class="evidence-split-layout">
+                        <div class="evidence-table-pane">
+                            <div class="table-wrapper">
+                                <table id="packet-table" class="packet-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Index</th>
+                                            <th>Timestamp</th>
+                                            <th>Protocol</th>
+                                            <th>Network Layer Vectors</th>
+                                            <th>Summary Payload String</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="packet-rows-root"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="explanation-pane">
+                            <div id="explanation-content">
+                                <p class="placeholder-text">Select frame trace context item to compile hardware headers map view.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
